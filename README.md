@@ -25,13 +25,17 @@ cmd-vault/
 
 ## 新电脑一键部署
 
-将仓库克隆到任意目录后：
-
-- **Windows**：双击 `install.bat`（自动将当前目录加入用户 `Path`），重开终端即可使用 `mtq` / `mtq web`。
-- **Ubuntu / ROS 2**：执行：
+- **Ubuntu / ROS 2 电脑**：
   ```bash
-  bash install.sh && source ~/.bashrc
+  git clone https://github.com/m-t-mt/mtq.git ~/mtq
+  cd ~/mtq && bash install.sh && source ~/.bashrc
   ```
+
+- **其他 Windows 电脑**：
+  ```powershell
+  git clone https://github.com/m-t-mt/mtq.git
+  ```
+  进入下载好的 `mtq` 文件夹，双击 `install.bat`（自动将当前目录加入用户 `Path`），重开终端即可使用 `mtq` / `mtq web`。
 
 ---
 
@@ -84,4 +88,11 @@ mtq web            # 启动本地 Web 界面 (http://127.0.0.1:3456)
 
 ## 跨电脑 Git 同步
 
-在 `cmd-vault` 目录下 `git init` 并推送到你自己的私有仓库（GitHub / Gitee），以后在 Windows 或 Ubuntu 上随时增删命令后 `git commit && git push` 即可两边实时同步。
+在任意电脑的 Web 页面或终端里增删、排序命令后，进入仓库目录推送更新：
+```bash
+git add data/commands.json && git commit -m "update commands" && git push
+```
+另一台电脑进入目录拉取即可同步：
+```bash
+git pull
+```
