@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CmdVault · 命令速查</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧目录侧边栏 -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">&gt;_</span>
+        <span class="brand-name">CmdVault</span>
+      </div>
+
+      <div class="nav-header">
+        <span>命令目录</span>
+        <button class="nav-add-btn" id="btn-add-category" title="新增分类">＋</button>
+      </div>
+      <nav id="category-list" class="nav-group"></nav>
+
+      <div class="nav-divider"></div>
+
+      <nav class="nav-group">
+        <button class="nav-item" data-filter="favorites">
+          <span>★ 常用收藏</span>
+          <span class="nav-count" id="count-favorites">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="foot-btn" id="btn-export">导出</button>
+        <button class="foot-btn" id="btn-import">导入</button>
+        <button class="foot-btn" id="btn-theme">深色</button>
+        <input type="file" id="import-file-input" accept=".json" class="hidden" />
+      </div>
+    </aside>
+
+    <!-- 主内容区（自然向下滚动，无分页） -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">⌕</span>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="全局搜索命令或中文用途（如：查ip、usb、合并、topic）…"
+            autocomplete="off"
+          />
+          <button class="search-clear hidden" id="btn-clear-search" title="清空">×</button>
+          <kbd class="kbd">/</kbd>
+        </div>
+        <button class="btn-primary" id="btn-add-command">＋ 新增命令</button>
+      </header>
+
+      <div class="view-header">
+        <h1 id="view-title" class="view-title">Git</h1>
+        <span id="status-text" class="status-text"></span>
+      </div>
+
+      <div id="command-container" class="command-container"></div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-title">暂无匹配的命令</div>
+        <div class="empty-desc">换个关键词试试，或直接在当前分类新增一条。</div>
+        <button class="btn-primary" id="btn-empty-add">＋ 新增命令</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- 新增/编辑命令弹窗 -->
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">新增命令</h2>
+        <button class="icon-close" id="btn-close-modal" aria-label="关闭">×</button>
+      </div>
+      <form id="cmd-form" class="modal-body">
+        <input type="hidden" id="field-id" />
+        <div class="form-group">
+          <label for="field-command">
+            具体命令 *
+            <span class="label-hint">可用 &lt;参数名&gt; 标记可变参数</span>
+          </label>
+          <textarea
+            id="field-command"
+            rows="2"
+            class="mono-input"
+            placeholder="例如：git checkout -b <新分支名>"
+            required
+          ></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="field-category">分类</label>
+            <select id="field-category" required></select>
+          </div>
+          <div class="form-group">
+            <label for="field-title">用途说明（标题）*</label>
+            <input type="text" id="field-title" placeholder="例如：创建并切换到新分支" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="field-description">补充解释</label>
+          <textarea
+            id="field-description"
+            rows="2"
+            placeholder="补充参数含义或注意事项（可选）"
+          ></textarea>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="field-tags">搜索关键词（可选）</label>
+            <input type="text" id="field-tags" placeholder="例如：IP, 网络, 串口" />
+          </div>
+          <div class="form-group checkbox-wrap">
+            <label class="checkbox-label">
+              <input type="checkbox" id="field-favorite" />
+              <span>加入常用收藏</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel-modal">取消</button>
+          <button type="submit" class="btn-primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 新增/重命名分类弹窗 -->
+  <div id="cat-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="cat-modal-title">新增分类</h2>
+        <button class="icon-close" id="btn-close-cat-modal" aria-label="关闭">×</button>
+      </div>
+      <form id="cat-form" class="modal-body">
+        <input type="hidden" id="cat-id" />
+        <div class="form-group">
+          <label for="cat-name">分类名称 *</label>
+          <input type="text" id="cat-name" placeholder="例如：Docker / Conda / SSH" required />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" id="btn-cancel-cat-modal">取消</button>
+          <button type="submit" class="btn-primary" id="btn-save-cat">创建</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">
+    <span id="toast-msg"></span>
+    <button id="toast-action" class="toast-action hidden" type="button"></button>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "git",
+      "name": "Git",
+      "color": "#f97316",
+      "icon": "git"
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu",
+      "color": "#a855f7",
+      "icon": "terminal"
+    },
+    {
+      "id": "ros2",
+      "name": "ROS 2",
+      "color": "#06b6d4",
+      "icon": "cpu"
+    },
+    {
+      "id": "windows",
+      "name": "Windows",
+      "color": "#3b82f6",
+      "icon": "monitor"
+    },
+    {
+      "id": "other",
+      "name": "其他",
+      "color": "#10b981",
+      "icon": "bookmark"
+    }
+  ],
+  "commands": [
+    {
+      "id": "git-status",
+      "category": "git",
+      "title": "查看工作区状态",
+      "command": "git status",
+      "description": "查看当前分支、已暂存/未暂存的修改以及未跟踪文件。",
+      "tags": [
+        "高频",
+        "状态",
+        "基础"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-add-commit",
+      "category": "git",
+      "title": "暂存全部修改并提交",
+      "command": "git add . && git commit -m \"<提交说明>\"",
+      "description": "将当前目录下所有新增/修改/删除的文件加入暂存区并提交。",
+      "tags": [
+        "高频",
+        "提交",
+        "commit"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-commit-amend",
+      "category": "git",
+      "title": "修改上一次提交说明（或补漏文件）",
+      "command": "git commit --amend -m \"<新的提交说明>\"",
+      "description": "把当前暂存区内容合并进上一次 commit，或直接修改上次 commit 的备注。已推送到公共分支慎用。",
+      "tags": [
+        "提交",
+        "修改",
+        "amend"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-branch-list",
+      "category": "git",
+      "title": "查看所有本地和远程分支",
+      "command": "git branch -a",
+      "description": "列出本地分支与远程跟踪分支；加 -vv 可同时查看关联的上游分支与最新 commit。",
+      "tags": [
+        "高频",
+        "分支",
+        "branch"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-push-upstream",
+      "category": "git",
+      "title": "推送分支并绑定远程上游",
+      "command": "git push -u origin <分支名>",
+      "description": "首次推送新分支时加 -u 绑定上游，之后直接 git push / git pull 即可。",
+      "tags": [
+        "高频",
+        "推送",
+        "push",
+        "远程"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-branch-create",
+      "category": "git",
+      "title": "创建并切换到新分支",
+      "command": "git checkout -b <新分支名>",
+      "description": "基于当前提交新建分支并立刻切换过去（新版 Git 也可用 git switch -c <新分支名>）。",
+      "tags": [
+        "高频",
+        "分支",
+        "创建"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-pull",
+      "category": "git",
+      "title": "拉取远程最新代码（推荐 rebase 模式）",
+      "command": "git pull --rebase origin <分支名>",
+      "description": "拉取远程更新并将本地未推送提交变基到最新提交之后，避免产生多余的 Merge commit。",
+      "tags": [
+        "高频",
+        "拉取",
+        "pull",
+        "远程"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-branch-delete",
+      "category": "git",
+      "title": "删除本地 / 远程分支",
+      "command": "git branch -d <分支名>",
+      "description": "安全删除已合并的本地分支（强制删除用 -D）；删除远程分支用 git push origin --delete <分支名>。",
+      "tags": [
+        "分支",
+        "删除"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-merge",
+      "category": "git",
+      "title": "合并指定分支到当前分支",
+      "command": "git merge <源分支名>",
+      "description": "先切换到目标分支（如 main），再执行合并。冲突后解决文件并 git add . && git commit；放弃合并用 git merge --abort。",
+      "tags": [
+        "高频",
+        "合并",
+        "merge"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-rebase",
+      "category": "git",
+      "title": "变基（把当前分支挪到目标分支最新提交后）",
+      "command": "git rebase <目标分支名>",
+      "description": "保持提交历史线性整洁。冲突解决后执行 git rebase --continue，放弃用 git rebase --abort。",
+      "tags": [
+        "合并",
+        "变基",
+        "rebase"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-fetch-prune",
+      "category": "git",
+      "title": "同步远程分支列表并清理失效引用",
+      "command": "git fetch --all --prune",
+      "description": "拉取所有远程仓库最新引用（不改动本地代码），并自动清理远程已删除的过期分支记录。",
+      "tags": [
+        "拉取",
+        "fetch",
+        "远程"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-stash",
+      "category": "git",
+      "title": "暂存当前未提交改动（切分支救场）",
+      "command": "git stash push -m \"<备注>\"",
+      "description": "临时保存工作区改动以便切换分支；恢复并删除用 git stash pop，查看列表用 git stash list。",
+      "tags": [
+        "暂存",
+        "stash",
+        "切分支"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-reset-soft",
+      "category": "git",
+      "title": "撤销最近一次提交但保留修改",
+      "command": "git reset --soft HEAD~1",
+      "description": "回退上一次 commit，代码改动仍保留在暂存区。若要连改动一起彻底丢弃则改为 --hard（不可逆）。",
+      "tags": [
+        "撤销",
+        "回退",
+        "reset"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-log-graph",
+      "category": "git",
+      "title": "图形化简洁查看提交历史",
+      "command": "git log --oneline --graph --decorate --all -n 20",
+      "description": "以树形结构直观查看最近 20 条跨分支提交与合并历史。",
+      "tags": [
+        "日志",
+        "log",
+        "历史"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "git-remote",
+      "category": "git",
+      "title": "查看或修改远程仓库地址",
+      "command": "git remote -v",
+      "description": "查看当前关联的远程地址；切换地址用 git remote set-url origin <新仓库URL>。",
+      "tags": [
+        "远程",
+        "remote"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-ip-brief",
+      "category": "ubuntu",
+      "title": "快速查看本机所有 IP 地址",
+      "command": "hostname -I",
+      "description": "最简洁地输出本机局域网 IP；如需看网卡名、掩码和状态，使用 ip -br a 或 ip a。",
+      "tags": [
+        "高频",
+        "IP",
+        "网络"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-ip-detail",
+      "category": "ubuntu",
+      "title": "查看详细网卡与 IP 配置",
+      "command": "ip -c a",
+      "description": "带彩色高亮显示所有网络接口（eth0/enp*/wlan0/docker0）的 IPv4/IPv6 与 MAC 地址。",
+      "tags": [
+        "高频",
+        "IP",
+        "网卡",
+        "网络"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-user-host",
+      "category": "ubuntu",
+      "title": "查看当前用户名、用户组与主机名",
+      "command": "whoami && id && hostname",
+      "description": "一次性确认当前登录用户、所属权限组（如 sudo、dialout、video）及主机名。",
+      "tags": [
+        "高频",
+        "用户名",
+        "身份",
+        "系统"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-system-info",
+      "category": "ubuntu",
+      "title": "查看 Ubuntu 版本与内核信息",
+      "command": "lsb_release -a && uname -a",
+      "description": "确认系统发行版代号（如 22.04 jammy / 24.04 noble）以及 Linux 内核与 CPU 架构（x86_64/aarch64）。",
+      "tags": [
+        "系统",
+        "版本",
+        "内核"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-network-ports",
+      "category": "ubuntu",
+      "title": "查看本机监听端口与对应进程",
+      "command": "sudo ss -tulnp",
+      "description": "查看正在监听的 TCP/UDP 端口及占用该端口的 PID 与程序名（比传统 netstat 更快）。",
+      "tags": [
+        "网络",
+        "端口",
+        "排障"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-network-route",
+      "category": "ubuntu",
+      "title": "查看网络路由表与默认网关",
+      "command": "ip route show",
+      "description": "排查多网卡（有线接机器人/雷达 + Wi-Fi 上网）时的默认路由与网段转发问题。",
+      "tags": [
+        "网络",
+        "路由",
+        "网关"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-nmcli",
+      "category": "ubuntu",
+      "title": "查看网络连接状态与 Wi-Fi",
+      "command": "nmcli device status",
+      "description": "查看 NetworkManager 管理的各网卡连接状态；扫描 Wi-Fi 用 nmcli device wifi list。",
+      "tags": [
+        "网络",
+        "Wi-Fi",
+        "nmcli"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-lsusb",
+      "category": "ubuntu",
+      "title": "查看所有已连接的 USB 设备",
+      "command": "lsusb",
+      "description": "列出所有 USB 总线设备及其 VID:PID 与厂商名；加 -t 可按树形查看 USB 2.0/3.0 速率。",
+      "tags": [
+        "高频",
+        "USB",
+        "硬件"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-usb-serial-dev",
+      "category": "ubuntu",
+      "title": "查看串口 / 相机挂载设备号",
+      "command": "ls -l /dev/ttyUSB* /dev/ttyACM* /dev/video* 2>/dev/null",
+      "description": "快速检查激光雷达、IMU、单片机串口及 USB 摄像头对应的设备节点和读写权限。",
+      "tags": [
+        "高频",
+        "USB",
+        "串口",
+        "硬件"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-usb-by-id",
+      "category": "ubuntu",
+      "title": "查看串口设备的固定唯一 ID 软链接",
+      "command": "ls -l /dev/serial/by-id/",
+      "description": "多 USB 串口同时插拔时 ttyUSB0/1 会漂移，用 by-id 路径可查看每个硬件对应的真实设备号。",
+      "tags": [
+        "USB",
+        "串口",
+        "硬件"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-usb-dmesg",
+      "category": "ubuntu",
+      "title": "实时监控 USB 设备插拔内核日志",
+      "command": "sudo dmesg -w | grep -iE \"usb|tty\"",
+      "description": "执行后再插拔设备，实时查看内核是否识别、分配了哪个 ttyUSB/ttyACM，或是否供电/驱动异常。",
+      "tags": [
+        "高频",
+        "USB",
+        "排障",
+        "硬件"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-serial-perm",
+      "category": "ubuntu",
+      "title": "赋予串口临时权限 / 永久加入 dialout 组",
+      "command": "sudo chmod 666 /dev/<ttyUSB0>",
+      "description": "临时解决串口 Permission denied；一劳永逸方案：sudo usermod -aG dialout $USER（注销重新登录生效）。",
+      "tags": [
+        "USB",
+        "串口",
+        "权限"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-disk-usage",
+      "category": "ubuntu",
+      "title": "查看磁盘剩余空间与目录占用",
+      "command": "df -h && du -sh * | sort -hr | head -n 15",
+      "description": "先看各分区剩余空间，再按从大到小列出当前目录下最占空间的 15 个文件/文件夹。",
+      "tags": [
+        "磁盘",
+        "空间",
+        "系统"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-process-kill",
+      "category": "ubuntu",
+      "title": "查找并结束指定进程",
+      "command": "ps aux | grep -i <进程关键词>",
+      "description": "查找目标进程 PID；正常结束用 kill <PID>，强制结束用 kill -9 <PID> 或 pkill -f <关键词>。",
+      "tags": [
+        "进程",
+        "排障",
+        "系统"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ubuntu-scp",
+      "category": "ubuntu",
+      "title": "SSH 远程拷贝文件或目录",
+      "command": "scp -r <本地路径> <用户名>@<目标IP>:<远程目录>",
+      "description": "在开发机与工控机/树莓派之间快速传文件；从远程拉到本地则把源路径和目标路径互换。",
+      "tags": [
+        "网络",
+        "SSH",
+        "文件传输"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-source-env",
+      "category": "ros2",
+      "title": "加载 ROS 2 系统与工作空间环境",
+      "command": "source /opt/ros/<humble>/setup.bash && source install/setup.bash",
+      "description": "新开终端或刚编译完新包时刷新环境变量（将 <humble> 替换为你的发行版，如 jazzy / foxy）。",
+      "tags": [
+        "高频",
+        "环境",
+        "基础"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-colcon-build",
+      "category": "ros2",
+      "title": "编译整个工作空间（支持软链接）",
+      "command": "colcon build --symlink-install",
+      "description": "在工作空间根目录执行。启用 --symlink-install 后，修改 Python 脚本或 launch/yaml 配置无需重新编译。",
+      "tags": [
+        "高频",
+        "编译",
+        "colcon"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-colcon-pkg",
+      "category": "ros2",
+      "title": "仅编译指定的单个或多个功能包",
+      "command": "colcon build --symlink-install --packages-select <包名>",
+      "description": "大幅节省编译时间；如需连同上游依赖一起编译，改用 --packages-up-to <包名>。",
+      "tags": [
+        "高频",
+        "编译",
+        "colcon"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-run-launch",
+      "category": "ros2",
+      "title": "启动单个节点 / Launch 文件",
+      "command": "ros2 launch <包名> <launch文件名>",
+      "description": "批量启动节点组与参数；启动单个节点使用 ros2 run <包名> <可执行文件名>。",
+      "tags": [
+        "高频",
+        "启动",
+        "launch"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-node-list",
+      "category": "ros2",
+      "title": "查看在线节点与节点详情",
+      "command": "ros2 node list",
+      "description": "列出当前域内所有活跃节点；查看某节点的订阅/发布/服务详情用 ros2 node info /<节点名>。",
+      "tags": [
+        "节点",
+        "调试"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-topic-list",
+      "category": "ros2",
+      "title": "列出所有活跃话题及消息类型",
+      "command": "ros2 topic list -t",
+      "description": "加 -t 同时显示每个话题对应的消息类型（如 sensor_msgs/msg/LaserScan）。",
+      "tags": [
+        "高频",
+        "话题",
+        "topic"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-topic-echo",
+      "category": "ros2",
+      "title": "实时打印指定话题消息内容",
+      "command": "ros2 topic echo <话题名>",
+      "description": "查看话题实时数据；只看一帧加 --once，忽略大数据数组（如点云/图像）加 --no-arr。",
+      "tags": [
+        "高频",
+        "话题",
+        "topic",
+        "调试"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-topic-hz-info",
+      "category": "ros2",
+      "title": "检测话题发布频率与 QoS 信息",
+      "command": "ros2 topic hz <话题名>",
+      "description": "检查传感器帧率是否达标；排查收不到消息时用 ros2 topic info -v <话题名> 检查发布/订阅方 QoS 是否兼容。",
+      "tags": [
+        "话题",
+        "频率",
+        "QoS",
+        "排障"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-topic-pub",
+      "category": "ros2",
+      "title": "手动向话题发布测试消息",
+      "command": "ros2 topic pub --once <话题名> <消息类型> \"<YAML消息体>\"",
+      "description": "例如发速度指令：ros2 topic pub -r 10 /cmd_vel geometry_msgs/msg/Twist \"{linear: {x: 0.2}}\"。",
+      "tags": [
+        "话题",
+        "发布",
+        "测试"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-interface-show",
+      "category": "ros2",
+      "title": "查看消息 / 服务 / 动作数据结构定义",
+      "command": "ros2 interface show <消息类型>",
+      "description": "例如 ros2 interface show geometry_msgs/msg/Twist，写代码或手动 pub 前快速核对字段名。",
+      "tags": [
+        "消息",
+        "接口",
+        "调试"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-param",
+      "category": "ros2",
+      "title": "查看与动态修改节点参数",
+      "command": "ros2 param list /<节点名>",
+      "description": "读取用 ros2 param get /<节点> <参数名>，动态修改用 ros2 param set /<节点> <参数名> <值>，导出用 ros2 param dump。",
+      "tags": [
+        "参数",
+        "param",
+        "调试"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-bag-record",
+      "category": "ros2",
+      "title": "录制与回放 ros2 bag 数据包",
+      "command": "ros2 bag record -o <保存目录名> <话题1> <话题2>",
+      "description": "录制全部话题用 -a；回放用 ros2 bag play <目录名>（配合仿真时间加 --clock），查看信息用 ros2 bag info <目录名>。",
+      "tags": [
+        "高频",
+        "bag",
+        "录制",
+        "回放"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-tf-debug",
+      "category": "ros2",
+      "title": "生成 TF 树 PDF 与实时查看坐标变换",
+      "command": "ros2 run tf2_tools view_frames",
+      "description": "在当前目录生成完整 TF 树 PDF 排查断链；实时监听两坐标系相对位姿用 ros2 run tf2_ros tf2_echo <父坐标系> <子坐标系>。",
+      "tags": [
+        "TF",
+        "坐标",
+        "排障"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-rqt-rviz",
+      "category": "ros2",
+      "title": "打开计算图 / RViz2 可视化与系统体检",
+      "command": "rqt_graph",
+      "description": "查看节点与话题拓扑连线；三维可视化直接运行 rviz2；排查网络/DDS/环境异常运行 ros2 doctor --report。",
+      "tags": [
+        "可视化",
+        "rqt",
+        "rviz2",
+        "排障"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "ros2-domain-id",
+      "category": "ros2",
+      "title": "设置 ROS_DOMAIN_ID 隔离局域网通信",
+      "command": "export ROS_DOMAIN_ID=<0到101>",
+      "description": "同一局域网多台机器人互不干扰，或让开发机与指定机器人互通（两端设相同 ID，查当前值用 echo $ROS_DOMAIN_ID）。",
+      "tags": [
+        "网络",
+        "DDS",
+        "环境"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T09:45:00+08:00",
+      "updatedAt": "2026-12-22T09:45:00+08:00"
+    },
+    {
+      "id": "win-ipconfig",
+      "category": "windows",
+      "title": "查看本机 IP 地址与网关（Windows）",
+      "command": "ipconfig",
+      "description": "快速查看有线/无线网卡的 IPv4 地址、子网掩码和默认网关；查看 MAC 地址与 DNS 服务器用 ipconfig /all。",
+      "tags": [
+        "高频",
+        "IP",
+        "网络",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-user-host",
+      "category": "windows",
+      "title": "查看当前用户名与计算机名（Windows）",
+      "command": "whoami && hostname",
+      "description": "查看当前登录的域/用户名和本机主机名；查看详细权限与所属组用 whoami /all。",
+      "tags": [
+        "高频",
+        "用户名",
+        "系统",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-port-check",
+      "category": "windows",
+      "title": "查看指定端口被哪个进程占用（Windows）",
+      "command": "netstat -ano | findstr :<端口号>",
+      "description": "最后一列是占用端口的 PID，接着用 tasklist | findstr <PID> 即可查出具体程序名。",
+      "tags": [
+        "高频",
+        "网络",
+        "端口",
+        "排障",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-task-find",
+      "category": "windows",
+      "title": "查找指定进程与 PID（Windows）",
+      "command": "tasklist | findstr /i <进程关键词>",
+      "description": "按名称筛选正在运行的程序及 PID；强制结束进程用 taskkill /F /PID <PID> 或 taskkill /F /IM <程序名.exe>。",
+      "tags": [
+        "进程",
+        "排障",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-usb-devices",
+      "category": "windows",
+      "title": "查看当前已连接的 USB 设备（Windows）",
+      "command": "Get-PnpDevice -PresentOnly | Where-Object { $_.InstanceId -match '^USB' } | Format-Table Status,Class,FriendlyName -AutoSize",
+      "description": "在 PowerShell 中列出所有当前在线的 USB 外设、设备类别及状态（排查驱动异常很好用）。",
+      "tags": [
+        "高频",
+        "USB",
+        "硬件",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-com-ports",
+      "category": "windows",
+      "title": "查看串口 COM 号与对应硬件（Windows）",
+      "command": "Get-CimInstance Win32_SerialPort | Select-Object DeviceID,Name",
+      "description": "快速查找单片机、USB 转 TTL、雷达等设备分配到的 COM 口号（也可看所有串口类设备：Get-PnpDevice -Class Ports -PresentOnly）。",
+      "tags": [
+        "高频",
+        "USB",
+        "串口",
+        "COM",
+        "硬件",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-test-port",
+      "category": "windows",
+      "title": "测试远程主机 IP 与指定端口是否连通（Windows）",
+      "command": "Test-NetConnection <目标IP> -Port <端口号>",
+      "description": "比普通 ping 更实用，可直接测试工控机/Ubuntu 的 SSH(22) 或 Web 服务端口是否可达。",
+      "tags": [
+        "网络",
+        "端口",
+        "排障",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-flush-dns",
+      "category": "windows",
+      "title": "刷新本地 DNS 缓存（Windows）",
+      "command": "ipconfig /flushdns",
+      "description": "修改 hosts 文件或切换网络/代理后域名解析不生效时使用。",
+      "tags": [
+        "网络",
+        "DNS",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-where-path",
+      "category": "windows",
+      "title": "查看命令所在真实路径 / 查看 PATH（Windows）",
+      "command": "where.exe <命令名>",
+      "description": "定位某个命令（如 node、git、mtq）实际调用的是哪个 exe/bat；查看全部 PATH 列表可在 PowerShell 执行 $env:Path -split ';'。",
+      "tags": [
+        "环境",
+        "PATH",
+        "排障",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-disk-space",
+      "category": "windows",
+      "title": "查看各磁盘分区剩余空间（Windows）",
+      "command": "Get-PSDrive -PSProvider FileSystem",
+      "description": "列出 C 盘、D 盘等各分区的已用空间和可用空间（单位 GB）。",
+      "tags": [
+        "磁盘",
+        "空间",
+        "系统",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-find-file",
+      "category": "windows",
+      "title": "在当前目录下递归按文件名搜索（Windows）",
+      "command": "Get-ChildItem -Recurse -Filter \"*<关键词>*\" -ErrorAction SilentlyContinue | Select-Object FullName",
+      "description": "快速查找当前目录及子文件夹中匹配关键词的文件路径。",
+      "tags": [
+        "文件",
+        "搜索",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-ssh-connect",
+      "category": "windows",
+      "title": "SSH 远程连接 Ubuntu / 机器人主机（Windows）",
+      "command": "ssh <用户名>@<目标IP>",
+      "description": "Windows 10/11 已内置 OpenSSH，终端直接可用；传文件同样支持 scp -r <本地路径> <用户名>@<目标IP>:<远程路径>。",
+      "tags": [
+        "高频",
+        "SSH",
+        "网络",
+        "Windows"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-wifi-password",
+      "category": "windows",
+      "title": "查看本机连过的 Wi-Fi 密码（Windows）",
+      "command": "netsh wlan show profile name=\"<Wi-Fi名称>\" key=clear",
+      "description": "在输出中的「关键内容」一栏查看明文密码；先用 netsh wlan show profiles 查看所有已保存的 Wi-Fi 名称。",
+      "tags": [
+        "网络",
+        "Wi-Fi",
+        "密码",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "win-explorer-here",
+      "category": "windows",
+      "title": "用资源管理器打开当前终端目录（Windows）",
+      "command": "explorer .",
+      "description": "一键弹出图形窗口打开当前命令行所在的文件夹。",
+      "tags": [
+        "高频",
+        "文件",
+        "效率",
+        "Windows"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-22T10:58:00+08:00",
+      "updatedAt": "2026-12-22T10:58:00+08:00"
+    }
+  ]
+}
