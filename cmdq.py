@@ -32,7 +32,7 @@ MAGENTA = "\033[35m"
 ORANGE = "\033[38;5;208m"
 BLUE = "\033[34m"
 GRAY = "\033[90m"
-CAT_COLOR = {"git": ORANGE, "ubuntu": MAGENTA, "ros2": CYAN, "windows": BLUE, "other": GREEN}
+CAT_COLOR = {"git": ORANGE, "ubuntu": MAGENTA, "ros2": CYAN, "windows": BLUE, "ssh": YELLOW, "other": GREEN}
 
 
 def load_data():

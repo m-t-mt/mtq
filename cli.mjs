@@ -29,6 +29,7 @@ const CAT_COLOR = {
   ubuntu: ANSI.magenta,
   ros2: ANSI.cyan,
   windows: ANSI.blue,
+  ssh: ANSI.yellow,
   other: ANSI.green,
 };
 

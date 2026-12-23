@@ -26,6 +26,12 @@
       "icon": "monitor"
     },
     {
+      "id": "ssh",
+      "name": "SSH",
+      "color": "#64748b",
+      "icon": "terminal"
+    },
+    {
       "id": "other",
       "name": "其他",
       "color": "#10b981",
@@ -938,6 +944,199 @@
       "favorite": false,
       "createdAt": "2026-12-22T10:58:00+08:00",
       "updatedAt": "2026-12-22T10:58:00+08:00"
+    },
+    {
+      "id": "ssh-connect",
+      "category": "ssh",
+      "title": "SSH 远程登录主机",
+      "command": "ssh <用户名>@<目标IP>",
+      "description": "默认连接 22 端口；如需转发图形界面（如运行 rviz2/rqt）可加 -X 参数。",
+      "tags": [
+        "高频",
+        "SSH",
+        "登录",
+        "远程"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-port-key",
+      "category": "ssh",
+      "title": "指定端口或私钥文件登录 SSH",
+      "command": "ssh -p <端口号> -i <私钥路径> <用户名>@<目标IP>",
+      "description": "连接非 22 端口或指定特定私钥（如 ~/.ssh/id_ed25519）时使用；只换端口可省略 -i。",
+      "tags": [
+        "SSH",
+        "端口",
+        "密钥",
+        "登录"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-keygen",
+      "category": "ssh",
+      "title": "生成 SSH 密钥对（Ed25519 推荐）",
+      "command": "ssh-keygen -t ed25519 -C \"<备注或邮箱>\"",
+      "description": "一路回车默认生成在 ~/.ssh/id_ed25519（私钥）与 .pub（公钥）；查看公钥用 cat ~/.ssh/id_ed25519.pub。",
+      "tags": [
+        "高频",
+        "SSH",
+        "密钥",
+        "免密"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-copy-id",
+      "category": "ssh",
+      "title": "配置免密登录（把公钥推到远程主机）",
+      "command": "ssh-copy-id <用户名>@<目标IP>",
+      "description": "Ubuntu/Linux 直接执行即可免密登录；Windows PowerShell 可用：type $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh <用户名>@<目标IP> \"mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys\"。",
+      "tags": [
+        "高频",
+        "SSH",
+        "免密",
+        "密钥"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-scp-upload",
+      "category": "ssh",
+      "title": "上传本地文件或文件夹到远程主机（SCP）",
+      "command": "scp -r <本地路径> <用户名>@<目标IP>:<远程目录>",
+      "description": "递归拷贝整个文件夹或单个文件到远端；如远程端口不是 22，加参数 -P <端口号>（注意是大写 P）。",
+      "tags": [
+        "高频",
+        "SSH",
+        "SCP",
+        "上传",
+        "文件传输"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-scp-download",
+      "category": "ssh",
+      "title": "从远程主机下载文件或文件夹到本地（SCP）",
+      "command": "scp -r <用户名>@<目标IP>:<远程路径> <本地目录>",
+      "description": "从工控机/Ubuntu 拷回代码、日志或 ros2 bag 到本机（当前目录直接写 . 即可）。",
+      "tags": [
+        "高频",
+        "SSH",
+        "SCP",
+        "下载",
+        "文件传输"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-rsync",
+      "category": "ssh",
+      "title": "增量高速同步大目录（rsync over SSH）",
+      "command": "rsync -avz --progress <本地路径>/ <用户名>@<目标IP>:<远程路径>/",
+      "description": "只传输有改动的部分并显示进度，同步大工作空间或数据集比 scp 快很多（Ubuntu/Linux 常用）。",
+      "tags": [
+        "SSH",
+        "同步",
+        "文件传输",
+        "rsync"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-port-forward",
+      "category": "ssh",
+      "title": "SSH 本地端口转发（本机访问远端服务）",
+      "command": "ssh -L <本地端口>:127.0.0.1:<远程端口> <用户名>@<目标IP>",
+      "description": "把远程主机上的 Web / Jupyter / 调试端口映射到本机 127.0.0.1:<本地端口>，直接在本地浏览器打开。",
+      "tags": [
+        "SSH",
+        "端口转发",
+        "隧道",
+        "网络"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-remove-known-host",
+      "category": "ssh",
+      "title": "清除冲突的旧主机指纹（重装系统后连不上）",
+      "command": "ssh-keygen -R <目标IP>",
+      "description": "工控机或开发板重装系统/换机器后报 REMOTE HOST IDENTIFICATION HAS CHANGED 时执行此命令清理旧记录。",
+      "tags": [
+        "高频",
+        "SSH",
+        "排障",
+        "指纹"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-remote-exec",
+      "category": "ssh",
+      "title": "远程执行单条命令并立即返回",
+      "command": "ssh <用户名>@<目标IP> \"<要执行的命令>\"",
+      "description": "无需进入远程交互终端，适合快速查远程状态（如 df -h、hostname -I 或重启服务）。",
+      "tags": [
+        "SSH",
+        "远程",
+        "效率"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-ubuntu-server",
+      "category": "ssh",
+      "title": "Ubuntu 安装并开机自启 SSH 服务端",
+      "command": "sudo apt update && sudo apt install -y openssh-server && sudo systemctl enable --now ssh",
+      "description": "新装 Ubuntu 机器连不上 SSH 时执行；查看服务状态用 sudo systemctl status ssh。",
+      "tags": [
+        "SSH",
+        "Ubuntu",
+        "服务",
+        "安装"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-test-github",
+      "category": "ssh",
+      "title": "测试 GitHub SSH 密钥是否生效 / 详细排障",
+      "command": "ssh -T git@github.com",
+      "description": "验证本机 SSH 公钥是否已正确绑定到 GitHub；排查任意 SSH 连不上原因可加 -vvv：ssh -vvv <用户名>@<目标IP>。",
+      "tags": [
+        "SSH",
+        "GitHub",
+        "排障",
+        "密钥"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
     }
   ]
 }
