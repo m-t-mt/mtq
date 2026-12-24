@@ -131,7 +131,7 @@ async function executeItem(rl, item) {
   console.log(`\n${ANSI.green}▶ 执行：${ANSI.reset}${ANSI.bold}${finalCmd}${ANSI.reset}\n`);
   const isPowerShellCmd =
     process.platform === "win32" &&
-    /^\s*(Get-|Set-|Test-|Select-|Where-|Format-|\$env:)/i.test(finalCmd);
+    /^\s*(Get-|Set-|Add-|Start-|Stop-|Test-|Select-|Where-|Format-|\$env:)/i.test(finalCmd);
   const res = isPowerShellCmd
     ? spawnSync("powershell", ["-NoProfile", "-Command", finalCmd], {
         stdio: "inherit",
@@ -161,31 +161,33 @@ function searchCommands(data, { query = "", category = "", favOnly = false } = {
 
   const catQuery = category.trim().toLowerCase();
 
-  return (data.commands || [])
-    .filter((item) => {
-      if (favOnly && !item.favorite) return false;
-      if (catQuery) {
-        const catName = (catMap.get(item.category)?.name || item.category).toLowerCase();
-        if (item.category.toLowerCase() !== catQuery && !catName.includes(catQuery)) {
-          return false;
-        }
+  const filtered = (data.commands || []).filter((item) => {
+    if (favOnly && !item.favorite) return false;
+    if (catQuery) {
+      const catName = (catMap.get(item.category)?.name || item.category).toLowerCase();
+      if (item.category.toLowerCase() !== catQuery && !catName.includes(catQuery)) {
+        return false;
       }
-      if (tokens.length > 0) {
-        const catName = catMap.get(item.category)?.name || item.category;
-        const hay = [
-          item.title,
-          item.command,
-          item.description,
-          catName,
-          ...(item.tags || []),
-        ]
-          .join(" ")
-          .toLowerCase();
-        return tokens.every((t) => hay.includes(t));
-      }
-      return true;
-    })
-    .sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)));
+    }
+    if (tokens.length > 0) {
+      const catName = catMap.get(item.category)?.name || item.category;
+      const hay = [
+        item.title,
+        item.command,
+        item.description,
+        catName,
+        ...(item.tags || []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return tokens.every((t) => hay.includes(t));
+    }
+    return true;
+  });
+
+  return tokens.length > 0
+    ? filtered.sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)))
+    : filtered;
 }
 
 function printResults(items, data) {

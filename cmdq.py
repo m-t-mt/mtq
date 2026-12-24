@@ -113,7 +113,8 @@ def search_commands(data, query="", category="", fav_only=False):
             if not all(t in hay for t in tokens):
                 continue
         results.append(item)
-    results.sort(key=lambda x: not bool(x.get("favorite")))
+    if tokens:
+        results.sort(key=lambda x: not bool(x.get("favorite")))
     return results
 
 

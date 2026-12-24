@@ -962,6 +962,112 @@
       "updatedAt": "2026-12-23T18:23:00+08:00"
     },
     {
+      "id": "ssh-check-windows",
+      "category": "ssh",
+      "title": "查询是否有 SSH 客户端和服务端（Windows）",
+      "command": "Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*'",
+      "description": "需以管理员身份打开 PowerShell 执行，同时显示 OpenSSH.Client（客户端）和 OpenSSH.Server（服务端）安装状态；普通终端查客户端用 ssh -V，查运行状态用 Get-Service *ssh*。",
+      "tags": [
+        "高频",
+        "SSH",
+        "Windows",
+        "客户端",
+        "服务端",
+        "排障"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-24T15:23:00+08:00",
+      "updatedAt": "2026-12-24T15:54:00+08:00"
+    },
+    {
+      "id": "ssh-check-ubuntu",
+      "category": "ssh",
+      "title": "查询是否有 SSH 客户端和服务端（Ubuntu）",
+      "command": "dpkg -l | grep -iE \"openssh-(client|server)\"; systemctl status ssh --no-pager",
+      "description": "同时检查 openssh-client（客户端）与 openssh-server（服务端）是否已安装及服务运行状态；排查 22 端口监听用 sudo ss -tulnp | grep :22。",
+      "tags": [
+        "高频",
+        "SSH",
+        "Ubuntu",
+        "客户端",
+        "服务端",
+        "排障"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-24T15:23:00+08:00",
+      "updatedAt": "2026-12-24T15:54:00+08:00"
+    },
+    {
+      "id": "ssh-install-windows",
+      "category": "ssh",
+      "title": "安装 SSH 客户端和服务端并开机自启（Windows）",
+      "command": "Add-WindowsCapability -Online -Name OpenSSH.Client~~~~0.0.1.0; Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0; Start-Service sshd; Set-Service -Name sshd -StartupType Automatic",
+      "description": "需以管理员身份打开 PowerShell 执行，一键安装 OpenSSH 客户端与服务端并开启 sshd 开机自启。",
+      "tags": [
+        "高频",
+        "SSH",
+        "Windows",
+        "安装",
+        "客户端",
+        "服务端"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-24T15:54:00+08:00",
+      "updatedAt": "2026-12-24T15:54:00+08:00"
+    },
+    {
+      "id": "ssh-install-ubuntu",
+      "category": "ssh",
+      "title": "安装 SSH 客户端和服务端并开机自启（Ubuntu）",
+      "command": "sudo apt update && sudo apt install -y openssh-client openssh-server && sudo systemctl enable --now ssh",
+      "description": "同时安装 OpenSSH 客户端与服务端，并立即启动且设置开机自启。",
+      "tags": [
+        "高频",
+        "SSH",
+        "Ubuntu",
+        "安装",
+        "客户端",
+        "服务端"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-24T15:54:00+08:00"
+    },
+    {
+      "id": "ssh-scp-upload",
+      "category": "ssh",
+      "title": "上传本地文件或文件夹到远程主机（SCP）",
+      "command": "scp -r <本地路径> <用户名>@<目标IP>:<远程目录>",
+      "description": "递归拷贝整个文件夹或单个文件到远端；如远程端口不是 22，加参数 -P <端口号>（注意是大写 P）。",
+      "tags": [
+        "高频",
+        "SSH",
+        "SCP",
+        "上传",
+        "文件传输"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
+      "id": "ssh-scp-download",
+      "category": "ssh",
+      "title": "从远程主机下载文件或文件夹到本地（SCP）",
+      "command": "scp -r <用户名>@<目标IP>:<远程路径> <本地目录>",
+      "description": "从工控机/Ubuntu 拷回代码、日志或 ros2 bag 到本机（当前目录直接写 . 即可）。",
+      "tags": [
+        "高频",
+        "SSH",
+        "SCP",
+        "下载",
+        "文件传输"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-23T18:23:00+08:00",
+      "updatedAt": "2026-12-23T18:23:00+08:00"
+    },
+    {
       "id": "ssh-port-key",
       "category": "ssh",
       "title": "指定端口或私钥文件登录 SSH",
@@ -1004,40 +1110,6 @@
         "SSH",
         "免密",
         "密钥"
-      ],
-      "favorite": true,
-      "createdAt": "2026-12-23T18:23:00+08:00",
-      "updatedAt": "2026-12-23T18:23:00+08:00"
-    },
-    {
-      "id": "ssh-scp-upload",
-      "category": "ssh",
-      "title": "上传本地文件或文件夹到远程主机（SCP）",
-      "command": "scp -r <本地路径> <用户名>@<目标IP>:<远程目录>",
-      "description": "递归拷贝整个文件夹或单个文件到远端；如远程端口不是 22，加参数 -P <端口号>（注意是大写 P）。",
-      "tags": [
-        "高频",
-        "SSH",
-        "SCP",
-        "上传",
-        "文件传输"
-      ],
-      "favorite": true,
-      "createdAt": "2026-12-23T18:23:00+08:00",
-      "updatedAt": "2026-12-23T18:23:00+08:00"
-    },
-    {
-      "id": "ssh-scp-download",
-      "category": "ssh",
-      "title": "从远程主机下载文件或文件夹到本地（SCP）",
-      "command": "scp -r <用户名>@<目标IP>:<远程路径> <本地目录>",
-      "description": "从工控机/Ubuntu 拷回代码、日志或 ros2 bag 到本机（当前目录直接写 . 即可）。",
-      "tags": [
-        "高频",
-        "SSH",
-        "SCP",
-        "下载",
-        "文件传输"
       ],
       "favorite": true,
       "createdAt": "2026-12-23T18:23:00+08:00",
@@ -1105,55 +1177,6 @@
       "favorite": false,
       "createdAt": "2026-12-23T18:23:00+08:00",
       "updatedAt": "2026-12-23T18:23:00+08:00"
-    },
-    {
-      "id": "ssh-ubuntu-server",
-      "category": "ssh",
-      "title": "Ubuntu 安装并开机自启 SSH 服务端",
-      "command": "sudo apt update && sudo apt install -y openssh-server && sudo systemctl enable --now ssh",
-      "description": "新装 Ubuntu 机器连不上 SSH 时执行；查看服务状态用 sudo systemctl status ssh。",
-      "tags": [
-        "SSH",
-        "Ubuntu",
-        "服务",
-        "安装"
-      ],
-      "favorite": false,
-      "createdAt": "2026-12-23T18:23:00+08:00",
-      "updatedAt": "2026-12-23T18:23:00+08:00"
-    },
-    {
-      "id": "ssh-check-ubuntu",
-      "category": "ssh",
-      "title": "查询本机 SSH 服务状态与 22 端口（Ubuntu / Linux）",
-      "command": "systemctl status ssh || systemctl status sshd",
-      "description": "检查本机是否已安装并启动 OpenSSH 服务端（active running 表示正常）；排查 22 端口监听可用 sudo ss -tulnp | grep :22。",
-      "tags": [
-        "高频",
-        "SSH",
-        "Ubuntu",
-        "服务",
-        "排障"
-      ],
-      "favorite": true,
-      "createdAt": "2026-12-24T15:23:00+08:00",
-      "updatedAt": "2026-12-24T15:23:00+08:00"
-    },
-    {
-      "id": "ssh-check-windows",
-      "category": "ssh",
-      "title": "查询本机 SSH 服务与安装状态（Windows）",
-      "command": "Get-Service sshd",
-      "description": "查看 Windows OpenSSH 服务端是否正在运行；若提示找不到服务，可用 Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*' 检查安装情况。",
-      "tags": [
-        "SSH",
-        "Windows",
-        "服务",
-        "排障"
-      ],
-      "favorite": false,
-      "createdAt": "2026-12-24T15:23:00+08:00",
-      "updatedAt": "2026-12-24T15:23:00+08:00"
     },
     {
       "id": "ssh-test-github",
