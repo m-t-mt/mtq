@@ -443,8 +443,9 @@ def run_web(port: int, open_browser: bool = True):
 
 def interactive_loop():
     data = load_data()
+    cat_hints = " / ".join([*(f":{c['id']}" for c in data.get("categories", [])), ":fav"])
     print(f"\n{BOLD}{CYAN}CmdVault 交互式命令速查 (Python 3){RESET}")
-    print(f"{DIM}输入关键词搜索；输入 :git / :ubuntu / :ros2 / :fav 筛选；输入 q 退出{RESET}")
+    print(f"{DIM}输入关键词搜索；输入 {cat_hints} 筛选；输入 q 退出{RESET}")
     last = []
     while True:
         try:

@@ -214,13 +214,22 @@ function printResults(items, data) {
 }
 
 function printHelp() {
+  let catHint = "git / ubuntu / ros2 / windows / ssh / other";
+  try {
+    const data = loadData();
+    if (Array.isArray(data.categories) && data.categories.length > 0) {
+      catHint = data.categories.map((c) => c.id).join(" / ");
+    }
+  } catch {
+    // fallback to default hint
+  }
   console.log(`
 ${ANSI.bold}${ANSI.cyan}CmdVault CLI (mtq)${ANSI.reset} — 个人常用命令终端速查工具（与 Web 端共用 data/commands.json）
 
 ${ANSI.bold}用法：${ANSI.reset}
   mtq                         进入交互式速查模式
   mtq <关键词...>             模糊搜索（输入 1 复制 / 输入 r1 或 !1 直接在当前目录执行）
-  mtq -c <分类> [关键词]      按分类筛选（git / ubuntu / ros2 / other）
+  mtq -c <分类> [关键词]      按分类筛选（${catHint}）
   mtq --fav [关键词]          只看收藏命令
   mtq -1 <关键词>             直接复制第 1 条匹配结果（免交互）
   mtq -r <关键词>             直接执行第 1 条匹配结果（如有 <参数> 会先提示填写）
@@ -282,8 +291,9 @@ async function interactiveAdd() {
 async function interactiveSearchLoop() {
   const data = loadData();
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+  const catHints = [...(data.categories || []).map((c) => `:${c.id}`), ":fav"].join(" / ");
   console.log(`\n${ANSI.bold}${ANSI.cyan}CmdVault 交互式命令速查${ANSI.reset}`);
-  console.log(`${ANSI.dim}输入关键词搜索（如 usb、合并、topic）；输入 :git / :ubuntu / :ros2 / :fav 筛选；输入 q 退出${ANSI.reset}`);
+  console.log(`${ANSI.dim}输入关键词搜索（如 usb、合并、topic）；输入 ${catHints} 筛选；输入 q 退出${ANSI.reset}`);
   let lastItems = [];
 
   try {
