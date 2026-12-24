@@ -1,98 +1,108 @@
-# CmdVault · 个人常用命令速查库（Web + 终端 CLI 双形态）
+# mtq (CmdVault)
 
-零第三方依赖，**Web 图形界面**与**终端命令行**共用同一份 `data/commands.json`，Windows（Node.js）与 Ubuntu / ROS 2（Python 3）均可开箱即用。
+轻量级个人常用命令速查与管理工具，提供 **终端 CLI** 与 **本地 Web** 双形态，共用同一份本地 JSON 数据文件（`data/commands.json`），零第三方依赖，支持 Windows、Ubuntu / Linux 及 macOS 开箱即用。
+
+内置 **Git / Ubuntu / ROS 2 / Windows / SSH** 常用指令库，支持自由增删、分类管理与多设备 Git 同步。
 
 ---
 
-## 目录结构
+## 核心特性
+
+- **零依赖跨平台**：Windows 自动兼容 Node.js / Python 3，Linux / macOS 使用系统自带 Python 3 即可运行。
+- **双端实时互通**：Web 界面与终端 CLI 直接读写同一份 `data/commands.json`，改动即时落盘。
+- **中英文混合检索**：支持中英文分词模糊搜索（如 `查ip`、`git合并`、`ros2话题`、`usb`）。
+- **查到即执行与交互填参**：终端支持按序号直接执行或复制；带 `<参数>` 占位符的命令支持现场填参后执行/复制。
+- **清爽可定制 Web 界面**：指令前置、低饱和配色（支持深浅色切换）、支持拖拽手柄排序、搜索高亮、5 秒撤销删除及 JSON 导入导出。
+
+---
+
+## 安装与配置
+
+> **环境要求**：系统已安装 **Node.js** 或 **Python 3** 任一环境即可，无需安装任何第三方包。
+
+### Linux / macOS（含 Ubuntu / ROS 2）
+
+```bash
+git clone https://github.com/m-t-mt/mtq.git ~/mtq
+cd ~/mtq && bash install.sh && source ~/.bashrc
+```
+
+> 如需在 Linux 终端使用剪贴板复制功能，可安装 `xclip`（X11）或 `wl-clipboard`（Wayland）：
+> `sudo apt install -y xclip`
+
+### Windows
+
+```powershell
+git clone https://github.com/m-t-mt/mtq.git
+cd mtq
+.\install.bat
+```
+
+运行 `install.bat`（或直接双击）会将项目目录自动写入当前用户环境变量 `Path`，重新打开终端后即可在任意目录全局使用 `mtq`。
+
+---
+
+## 使用方式
+
+### 1. 终端 CLI
+
+在任意目录的终端中运行：
+
+```bash
+mtq                  # 进入交互式速查模式
+mtq usb              # 模糊搜索（输入 r1 直接在当前目录执行，输入 1 复制）
+mtq 查ip             # 支持中文用途与中英文混搜
+mtq -c ros2 topic    # 按分类筛选（git / ubuntu / ros2 / windows / ssh / other）
+mtq --fav            # 仅查看收藏命令
+mtq -r status        # 直接执行第 1 条匹配结果（含 <参数> 时先引导填写）
+mtq -1 lsusb         # 直接复制第 1 条匹配结果到剪贴板
+mtq add              # 交互式新增一条命令到本地数据文件
+mtq web              # 启动本地 Web 服务并自动打开浏览器
+mtq --help           # 查看完整帮助
+```
+
+> **提示**：对于 `source`、`export`、`cd` 等需要作用于当前 Shell 环境的命令，选择执行时会自动复制到剪贴板并提示直接粘贴运行。
+
+### 2. 本地 Web 界面
+
+在终端执行 `mtq web`（Windows 也可直接双击 `start-web.bat`），服务默认监听 `http://127.0.0.1:3456` 并自动打开浏览器：
+
+- **快捷搜索**：按 `/` 或 `Ctrl + K` 快速聚焦搜索框，按 `Esc` 清空搜索。
+- **现场填参**：点击卡片中的「填参」输入参数，按 `Enter` 直接复制拼装后的完整命令。
+- **拖拽排序**：悬停卡片或左侧分类目录，按住 `⋮⋮` 手柄拖动即可调整顺序并自动保存。
+- **可选启动参数**：`mtq web --port 8080`（自定义端口）、`mtq web --no-open`（仅启动服务，适合 SSH 远程环境）。
+
+---
+
+## 项目结构
 
 ```text
-cmd-vault/
+mtq/
 ├── data/
-│   └── commands.json   # 所有命令与分类数据（放进 Git 即可跨设备同步）
-├── web/                # Web 前端页面（HTML / CSS / JS）
+│   └── commands.json   # 命令与分类数据文件（Web 与 CLI 共用）
+├── web/                # Web 前端静态资源（HTML / CSS / JS）
 ├── server.mjs          # Node.js 零依赖本地 Web 服务
 ├── cli.mjs             # Node.js 零依赖终端 CLI
-├── cmdq.py             # Python 3 零依赖全功能入口（Ubuntu 推荐，支持 CLI + Web）
-├── start-web.bat       # Windows 双击启动 Web 并自动打开浏览器
-├── mtq.bat             # Windows 终端快捷命令（输入 mtq，自动兼容 Node/Python）
-├── mtq.sh              # Ubuntu / Linux 终端快捷命令（输入 mtq）
-├── install.bat         # Windows 新电脑一键配置脚本（双击即可）
-└── install.sh          # Ubuntu / Linux 新电脑一键配置脚本
+├── cmdq.py             # Python 3 零依赖全功能入口（支持 CLI 与 Web 服务）
+├── mtq.bat             # Windows 终端入口脚本（自动兼容 Node.js / Python 3）
+├── mtq.sh              # Linux / macOS 终端入口脚本
+├── start-web.bat       # Windows 一键启动 Web 界面脚本
+├── install.bat         # Windows 环境变量安装脚本
+└── install.sh          # Linux / macOS 别名安装脚本
 ```
 
 ---
 
-## 新电脑一键部署
+## 多设备数据同步
 
-- **Ubuntu / ROS 2 电脑**：
-  ```bash
-  git clone https://github.com/m-t-mt/mtq.git ~/mtq
-  cd ~/mtq && bash install.sh && source ~/.bashrc
-  ```
-
-- **其他 Windows 电脑**：
-  ```powershell
-  git clone https://github.com/m-t-mt/mtq.git
-  ```
-  进入下载好的 `mtq` 文件夹，双击 `install.bat`（自动将当前目录加入用户 `Path`），重开终端即可使用 `mtq` / `mtq web`。
-
----
-
-## 快速上手
-
-### 1. Windows 使用
-
-- **启动 Web 界面**：双击 `start-web.bat`，或在任意终端执行：
-  ```powershell
-  mtq web
-  ```
-  自动打开 `http://127.0.0.1:3456`（按 `/` 或 `Ctrl+K` 搜索，填参按 `Enter` 直接复制，按住 `⋮⋮` 手柄可拖拽卡片和左侧目录排序）。
-
-- **终端速查 CLI**（已将 `D:\project\cmd-vault` 加入用户 `Path`，重开终端后任意目录可用）：
-  ```powershell
-  mtq                  # 进入交互式搜索模式（输入 r1 直接执行，输入 1 复制）
-  mtq usb              # 查所有 USB 相关指令（输入 r1 直接在当前目录执行）
-  mtq 查ip             # 按中文用途搜索
-  mtq -c ros2 topic    # 只在 ROS 2 分类下搜 topic
-  mtq --fav            # 只看收藏命令
-  mtq -r status        # 直接执行第 1 条匹配结果（无需手动复制）
-  mtq -1 lsusb         # 直接把第 1 条匹配结果复制到剪贴板
-  mtq add              # 在终端交互式新增命令
-  ```
-
----
-
-### 2. Ubuntu / ROS 2 使用
-
-将本目录通过 Git 同步到 Ubuntu 后（例如 `~/cmd-vault`）：
+项目数据全部保存在 `data/commands.json` 中，可通过 Git 在多台设备间同步个人命令库：
 
 ```bash
-chmod +x ~/cmd-vault/mtq.sh ~/cmd-vault/cmdq.py
-echo 'alias mtq="$HOME/cmd-vault/mtq.sh"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-之后在任意终端即可使用：
-```bash
-mtq                # 交互式速查
-mtq usb            # 查 USB / 串口命令
-mtq -c ros2 bag    # 查 ROS 2 bag 命令
-mtq add            # 终端新增一条命令
-mtq web            # 启动本地 Web 界面 (http://127.0.0.1:3456)
-```
-
-> Ubuntu 下如需 CLI 自动复制到系统剪贴板，可安装 `sudo apt install xclip`（Wayland 桌面安装 `wl-clipboard`）。
-
----
-
-## 跨电脑 Git 同步
-
-在任意电脑的 Web 页面或终端里增删、排序命令后，进入仓库目录推送更新：
-```bash
+# 推送本地更新
 git add data/commands.json && git commit -m "update commands" && git push
-```
-另一台电脑进入目录拉取即可同步：
-```bash
+
+# 在其他设备拉取最新命令库
 git pull
 ```
+
+> 若使用公开仓库托管，请注意不要将真实密码、私钥或敏感凭证直接写入命令内容，建议使用 `<密码>`、`<目标IP>` 等占位符替代。
