@@ -1123,6 +1123,39 @@
       "updatedAt": "2026-12-23T18:23:00+08:00"
     },
     {
+      "id": "ssh-check-ubuntu",
+      "category": "ssh",
+      "title": "查询本机 SSH 服务状态与 22 端口（Ubuntu / Linux）",
+      "command": "systemctl status ssh || systemctl status sshd",
+      "description": "检查本机是否已安装并启动 OpenSSH 服务端（active running 表示正常）；排查 22 端口监听可用 sudo ss -tulnp | grep :22。",
+      "tags": [
+        "高频",
+        "SSH",
+        "Ubuntu",
+        "服务",
+        "排障"
+      ],
+      "favorite": true,
+      "createdAt": "2026-12-24T15:23:00+08:00",
+      "updatedAt": "2026-12-24T15:23:00+08:00"
+    },
+    {
+      "id": "ssh-check-windows",
+      "category": "ssh",
+      "title": "查询本机 SSH 服务与安装状态（Windows）",
+      "command": "Get-Service sshd",
+      "description": "查看 Windows OpenSSH 服务端是否正在运行；若提示找不到服务，可用 Get-WindowsCapability -Online | Where-Object Name -like 'OpenSSH*' 检查安装情况。",
+      "tags": [
+        "SSH",
+        "Windows",
+        "服务",
+        "排障"
+      ],
+      "favorite": false,
+      "createdAt": "2026-12-24T15:23:00+08:00",
+      "updatedAt": "2026-12-24T15:23:00+08:00"
+    },
+    {
       "id": "ssh-test-github",
       "category": "ssh",
       "title": "测试 GitHub SSH 密钥是否生效 / 详细排障",

@@ -95,13 +95,16 @@ mtq/
 
 ## 多设备数据同步
 
-项目数据全部保存在 `data/commands.json` 中，可通过 Git 在多台设备间同步个人命令库：
+项目数据全部保存在 `data/commands.json` 中，可通过 Git 在多台设备间同步个人命令库。以下同步命令需先进入本地仓库根目录（例如 Linux 的 `~/mtq` 或 Windows 克隆后的 `mtq` 目录）再执行：
 
 ```bash
+# 进入仓库根目录（按实际路径调整）
+cd ~/mtq
+
 # 推送本地更新
 git add data/commands.json && git commit -m "update commands" && git push
 
-# 在其他设备拉取最新命令库
+# 在其他设备拉取最新命令库（需通过 git clone 获取，不能使用直接下载的 ZIP）
 git pull
 ```
 
