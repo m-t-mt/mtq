@@ -1,6 +1,7 @@
 const state = {
   categories: [],
   commands: [],
+  pinyinMap: {},
   activeFilter: "", // 默认选中第一个分类，绝不把不同分支混在一起
   query: "",
   openParamIds: new Set(),
@@ -8,6 +9,61 @@ const state = {
   dragSrcId: null,
   dragCatId: null,
 };
+
+const TECH_SPLIT_WORDS = [
+  "windows", "ubuntu", "github", "ros2", "wifi", "ssh", "scp", "usb", "git", "com", "dns", "bag", "pid", "ip", "tf",
+];
+
+function toPinyinFields(fields, pyMap) {
+  const fullParts = [];
+  const initParts = [];
+  for (const field of fields) {
+    let f = "";
+    let ini = "";
+    for (const ch of String(field || "")) {
+      if (pyMap[ch]) {
+        f += pyMap[ch];
+        ini += pyMap[ch][0];
+      } else if (/[a-z0-9]/i.test(ch)) {
+        const lo = ch.toLowerCase();
+        f += lo;
+        ini += lo;
+      }
+    }
+    if (f) fullParts.push(f);
+    if (ini) initParts.push(ini);
+  }
+  return { full: fullParts.join(" "), init: initParts.join(" ") };
+}
+
+function matchSingleToken(token, hay, fullPy, initPy) {
+  if (hay.includes(token) || fullPy.includes(token)) return true;
+  if (/^[a-z0-9]{2,}$/.test(token) && initPy.includes(token)) return true;
+  return false;
+}
+
+function matchTokenWithPinyin(token, hay, fullPy, initPy) {
+  if (matchSingleToken(token, hay, fullPy, initPy)) return true;
+  if (/^[a-z0-9]+$/.test(token)) {
+    for (const w of TECH_SPLIT_WORDS) {
+      if (token.length > w.length) {
+        if (token.endsWith(w)) {
+          const left = token.slice(0, -w.length);
+          if (matchSingleToken(left, hay, fullPy, initPy) && matchSingleToken(w, hay, fullPy, initPy)) {
+            return true;
+          }
+        }
+        if (token.startsWith(w)) {
+          const right = token.slice(w.length);
+          if (matchSingleToken(w, hay, fullPy, initPy) && matchSingleToken(right, hay, fullPy, initPy)) {
+            return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
 
 const els = {
   categoryList: document.getElementById("category-list"),
@@ -85,9 +141,13 @@ async function api(url, options = {}) {
 
 async function loadData() {
   try {
-    const data = await api("/api/data");
+    const [data, pyMap] = await Promise.all([
+      api("/api/data"),
+      api("/api/pinyin").catch(() => ({})),
+    ]);
     state.categories = data.categories || [];
     state.commands = data.commands || [];
+    state.pinyinMap = pyMap || {};
 
     const saved = localStorage.getItem("cmdvault-active-cat");
     const validIds = new Set([...state.categories.map((c) => c.id), "favorites"]);
@@ -320,7 +380,11 @@ function renderCommands() {
       ]
         .join(" ")
         .toLowerCase();
-      return tokens.every((t) => hay.includes(t));
+      const corePy = toPinyinFields([item.title, catName, ...(item.tags || [])], state.pinyinMap);
+      const descPy = toPinyinFields([item.description], state.pinyinMap);
+      const fullPy = `${corePy.full} ${descPy.full}`;
+      const initPy = corePy.init;
+      return tokens.every((t) => matchTokenWithPinyin(t, hay, fullPy, initPy));
     });
     els.viewTitle.textContent = `搜索「${state.query.trim()}」`;
     els.statusText.textContent = `跨分类匹配 ${list.length} 条`;

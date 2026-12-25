@@ -10,7 +10,7 @@
 
 - **零依赖跨平台**：Windows 自动兼容 Node.js / Python 3，Linux / macOS 使用系统自带 Python 3 即可运行。
 - **双端实时互通**：Web 界面与终端 CLI 直接读写同一份 `data/commands.json`，改动即时落盘。
-- **中英文混合检索**：支持中英文分词模糊搜索（如 `查ip`、`git合并`、`ros2话题`、`usb`）。
+- **中英文与拼音混合检索**：支持中文、英文、**拼音全拼及首字母**模糊搜索（如 `查ip`、`chaip`、`hebing`、`hb`、`chuankou`、`ck`、`mianmi`、`mm`），在无中文输入法的 Ubuntu / 机器人终端下同样顺手。
 - **查到即执行与交互填参**：终端支持按序号直接执行或复制；带 `<参数>` 占位符的命令支持现场填参后执行/复制。
 - **清爽可定制 Web 界面**：指令前置、低饱和配色（支持深浅色切换）、支持拖拽手柄排序、搜索高亮、5 秒撤销删除及 JSON 导入导出。
 
@@ -52,6 +52,7 @@ cd mtq
 mtq                  # 进入交互式速查模式
 mtq usb              # 模糊搜索（输入 r1 直接在当前目录执行，输入 1 复制）
 mtq 查ip             # 支持中文用途与中英文混搜
+mtq chaip            # 支持纯拼音 / 首字母搜索（如 hebing、hb、chuankou、mianmi）
 mtq -c ros2 topic    # 按分类筛选（git / ubuntu / ros2 / windows / ssh / other）
 mtq --fav            # 仅查看收藏命令
 mtq -r status        # 直接执行第 1 条匹配结果（含 <参数> 时先引导填写）

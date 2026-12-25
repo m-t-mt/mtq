@@ -9,6 +9,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DATA_FILE = path.join(__dirname, "data", "commands.json");
+const PINYIN_FILE = path.join(__dirname, "data", "pinyin.json");
 const WEB_DIR = path.join(__dirname, "web");
 
 const MIME_TYPES = {
@@ -114,6 +115,15 @@ async function handleApi(req, res, urlObj) {
 
   if (req.method === "GET" && pathname === "/api/data") {
     return sendJson(res, 200, readData());
+  }
+
+  if (req.method === "GET" && pathname === "/api/pinyin") {
+    try {
+      const raw = fs.existsSync(PINYIN_FILE) ? fs.readFileSync(PINYIN_FILE, "utf-8") : "{}";
+      return sendJson(res, 200, JSON.parse(raw));
+    } catch {
+      return sendJson(res, 200, {});
+    }
   }
 
   if (req.method === "POST" && pathname === "/api/commands") {

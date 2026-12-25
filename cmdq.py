@@ -20,7 +20,70 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_FILE = BASE_DIR / "data" / "commands.json"
+PINYIN_FILE = BASE_DIR / "data" / "pinyin.json"
 WEB_DIR = BASE_DIR / "web"
+
+_PINYIN_MAP = None
+TECH_SPLIT_WORDS = (
+    "windows", "ubuntu", "github", "ros2", "wifi", "ssh", "scp", "usb", "git", "com", "dns", "bag", "pid", "ip", "tf",
+)
+
+
+def load_pinyin_map():
+    global _PINYIN_MAP
+    if _PINYIN_MAP is not None:
+        return _PINYIN_MAP
+    try:
+        with open(PINYIN_FILE, "r", encoding="utf-8") as f:
+            _PINYIN_MAP = json.load(f)
+    except Exception:
+        _PINYIN_MAP = {}
+    return _PINYIN_MAP
+
+
+def to_pinyin_fields(fields, py_map):
+    full_parts, init_parts = [], []
+    for field in fields:
+        f_chars, i_chars = [], []
+        for ch in str(field or ""):
+            if ch in py_map:
+                py = py_map[ch]
+                f_chars.append(py)
+                i_chars.append(py[0])
+            elif ch.isascii() and ch.isalnum():
+                lo = ch.lower()
+                f_chars.append(lo)
+                i_chars.append(lo)
+        if f_chars:
+            full_parts.append("".join(f_chars))
+        if i_chars:
+            init_parts.append("".join(i_chars))
+    return " ".join(full_parts), " ".join(init_parts)
+
+
+def match_single_token(token, hay, full_py, init_py):
+    if token in hay or token in full_py:
+        return True
+    if len(token) >= 2 and token.isascii() and token.isalnum() and token in init_py:
+        return True
+    return False
+
+
+def match_token_with_pinyin(token, hay, full_py, init_py):
+    if match_single_token(token, hay, full_py, init_py):
+        return True
+    if token.isascii() and token.isalnum():
+        for w in TECH_SPLIT_WORDS:
+            if len(token) > len(w):
+                if token.endswith(w):
+                    left = token[:-len(w)]
+                    if match_single_token(left, hay, full_py, init_py) and match_single_token(w, hay, full_py, init_py):
+                        return True
+                if token.startswith(w):
+                    right = token[len(w):]
+                    if match_single_token(w, hay, full_py, init_py) and match_single_token(right, hay, full_py, init_py):
+                        return True
+    return False
 
 RESET = "\033[0m"
 BOLD = "\033[1m"
@@ -94,6 +157,7 @@ def search_commands(data, query="", category="", fav_only=False):
     tokens = [t for t in normalized_q.split() if t]
     cat_q = category.strip().lower()
     results = []
+    py_map = load_pinyin_map()
     for item in data.get("commands", []):
         if fav_only and not item.get("favorite"):
             continue
@@ -110,7 +174,10 @@ def search_commands(data, query="", category="", fav_only=False):
                 cname,
                 *item.get("tags", []),
             ]).lower()
-            if not all(t in hay for t in tokens):
+            core_full, init_py = to_pinyin_fields([item.get("title", ""), cname, *item.get("tags", [])], py_map)
+            desc_full, _ = to_pinyin_fields([item.get("description", "")], py_map)
+            full_py = f"{core_full} {desc_full}"
+            if not all(match_token_with_pinyin(t, hay, full_py, init_py) for t in tokens):
                 continue
         results.append(item)
     if tokens:
@@ -230,6 +297,8 @@ def run_web(port: int, open_browser: bool = True):
             parsed = urllib.parse.urlparse(self.path)
             if parsed.path == "/api/data":
                 return self._send_json(200, load_data())
+            if parsed.path == "/api/pinyin":
+                return self._send_json(200, load_pinyin_map())
             rel = "index.html" if parsed.path == "/" else parsed.path.lstrip("/")
             target = (WEB_DIR / rel).resolve()
             if not str(target).startswith(str(WEB_DIR.resolve())) or not target.is_file():
@@ -446,7 +515,7 @@ def interactive_loop():
     data = load_data()
     cat_hints = " / ".join([*(f":{c['id']}" for c in data.get("categories", [])), ":fav"])
     print(f"\n{BOLD}{CYAN}CmdVault 交互式命令速查 (Python 3){RESET}")
-    print(f"{DIM}输入关键词搜索；输入 {cat_hints} 筛选；输入 q 退出{RESET}")
+    print(f"{DIM}支持中文、英文或拼音/首字母搜索（如 usb、chaip、hebing、ck、mm）；输入 {cat_hints} 筛选；输入 q 退出{RESET}")
     last = []
     while True:
         try:

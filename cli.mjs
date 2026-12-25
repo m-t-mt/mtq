@@ -9,6 +9,75 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DATA_FILE = path.join(__dirname, "data", "commands.json");
+const PINYIN_FILE = path.join(__dirname, "data", "pinyin.json");
+
+let PINYIN_MAP = null;
+function loadPinyinMap() {
+  if (PINYIN_MAP !== null) return PINYIN_MAP;
+  try {
+    PINYIN_MAP = fs.existsSync(PINYIN_FILE)
+      ? JSON.parse(fs.readFileSync(PINYIN_FILE, "utf-8"))
+      : {};
+  } catch {
+    PINYIN_MAP = {};
+  }
+  return PINYIN_MAP;
+}
+
+const TECH_SPLIT_WORDS = [
+  "windows", "ubuntu", "github", "ros2", "wifi", "ssh", "scp", "usb", "git", "com", "dns", "bag", "pid", "ip", "tf",
+];
+
+function toPinyinFields(fields, pyMap) {
+  const fullParts = [];
+  const initParts = [];
+  for (const field of fields) {
+    let f = "";
+    let ini = "";
+    for (const ch of String(field || "")) {
+      if (pyMap[ch]) {
+        f += pyMap[ch];
+        ini += pyMap[ch][0];
+      } else if (/[a-z0-9]/i.test(ch)) {
+        const lo = ch.toLowerCase();
+        f += lo;
+        ini += lo;
+      }
+    }
+    if (f) fullParts.push(f);
+    if (ini) initParts.push(ini);
+  }
+  return { full: fullParts.join(" "), init: initParts.join(" ") };
+}
+
+function matchSingleToken(token, hay, fullPy, initPy) {
+  if (hay.includes(token) || fullPy.includes(token)) return true;
+  if (/^[a-z0-9]{2,}$/.test(token) && initPy.includes(token)) return true;
+  return false;
+}
+
+function matchTokenWithPinyin(token, hay, fullPy, initPy) {
+  if (matchSingleToken(token, hay, fullPy, initPy)) return true;
+  if (/^[a-z0-9]+$/.test(token)) {
+    for (const w of TECH_SPLIT_WORDS) {
+      if (token.length > w.length) {
+        if (token.endsWith(w)) {
+          const left = token.slice(0, -w.length);
+          if (matchSingleToken(left, hay, fullPy, initPy) && matchSingleToken(w, hay, fullPy, initPy)) {
+            return true;
+          }
+        }
+        if (token.startsWith(w)) {
+          const right = token.slice(w.length);
+          if (matchSingleToken(w, hay, fullPy, initPy) && matchSingleToken(right, hay, fullPy, initPy)) {
+            return true;
+          }
+        }
+      }
+    }
+  }
+  return false;
+}
 
 const ANSI = {
   reset: "\x1b[0m",
@@ -161,6 +230,7 @@ function searchCommands(data, { query = "", category = "", favOnly = false } = {
 
   const catQuery = category.trim().toLowerCase();
 
+  const pyMap = loadPinyinMap();
   const filtered = (data.commands || []).filter((item) => {
     if (favOnly && !item.favorite) return false;
     if (catQuery) {
@@ -180,7 +250,11 @@ function searchCommands(data, { query = "", category = "", favOnly = false } = {
       ]
         .join(" ")
         .toLowerCase();
-      return tokens.every((t) => hay.includes(t));
+      const corePy = toPinyinFields([item.title, catName, ...(item.tags || [])], pyMap);
+      const descPy = toPinyinFields([item.description], pyMap);
+      const fullPy = `${corePy.full} ${descPy.full}`;
+      const initPy = corePy.init;
+      return tokens.every((t) => matchTokenWithPinyin(t, hay, fullPy, initPy));
     }
     return true;
   });
@@ -295,7 +369,7 @@ async function interactiveSearchLoop() {
   const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
   const catHints = [...(data.categories || []).map((c) => `:${c.id}`), ":fav"].join(" / ");
   console.log(`\n${ANSI.bold}${ANSI.cyan}CmdVault 交互式命令速查${ANSI.reset}`);
-  console.log(`${ANSI.dim}输入关键词搜索（如 usb、合并、topic）；输入 ${catHints} 筛选；输入 q 退出${ANSI.reset}`);
+  console.log(`${ANSI.dim}支持中文、英文或拼音/首字母搜索（如 usb、chaip、hebing、ck、mm）；输入 ${catHints} 筛选；输入 q 退出${ANSI.reset}`);
   let lastItems = [];
 
   try {
